@@ -1,0 +1,28 @@
+# PM Aula 1
+
+# Esse codigo serve para criar uma lista em python
+
+lista=[0,1,2,3,4,5]
+print(lista)
+print(lista[4])
+
+# Essa parte do codigo server para mostrar como colocar coisas em uma lista
+
+numeros=[]
+print(numeros)
+numeros.append(0)
+numeros.append(1)
+numeros.append(2)
+numeros.append(3)
+numeros.append(4)
+print(numeros)
+
+#Codigo mostrando como colocar numeros um depois do outro automaticamente
+
+soma=0
+lista_numeros=[]
+for i in range(0,1001):
+  lista_numeros.append(i)
+#print(lista_numeros)
+soma+=i
+print(soma)
