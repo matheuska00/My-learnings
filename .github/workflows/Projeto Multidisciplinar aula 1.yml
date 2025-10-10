@@ -78,3 +78,44 @@ while novoarr[menor]==escolha:
   menor+=1
 print(f"achei {escolha}")
 
+# O codigo usa matematica para descobrir qual foi o numero que vc colocou e diz quantas vezes ele calculou
+
+novoarr=[]
+for i in range(1,101):
+  novoarr.append(i)
+
+pos_menor=0
+pos_maior=99
+pos_meio=(pos_menor+pos_maior)//2
+escolha=int(input("escolha um valor:"))
+
+for i in range(1,pos_maior+1):
+  novoarr.append(i)
+
+count = 0 # variavel de contar.
+
+while pos_menor <= pos_maior:
+  count += 1 # toda vez que passa por esse codigo coloca +1
+  chute=novoarr[pos_meio]
+
+  if chute==escolha:
+    print(chute)
+    break
+
+  elif chute < escolha:
+    pos_menor=pos_meio
+    pos_meio=(pos_menor+pos_maior)//2
+
+  else:
+    pos_maior=pos_meio
+    pos_meio=(pos_menor+pos_maior)//2
+
+print(f"Ele calculo {count} para achar o valor escolhido. .") # mostra o valor
+
+# uma funçao para contar de 1 em 1 ate chegar no numero
+
+def func_fat(num):
+  if num==1:
+    return 1
+  else:
+    return num*func_fat(num-1)
