@@ -78,6 +78,8 @@ while novoarr[menor]==escolha:
   menor+=1
 print(f"achei {escolha}")
 
+#pm Aula 3
+
 # O codigo usa matematica para descobrir qual foi o numero que vc colocou e diz quantas vezes ele calculou
 
 novoarr=[]
@@ -119,3 +121,65 @@ def func_fat(num):
     return 1
   else:
     return num*func_fat(num-1)
+
+# um calculo de fibonaci
+
+#fibonaci
+
+a1=1
+a2=1
+for i in range(4,12):
+  prox=a1+a2
+  print(prox)
+  a1=a2
+  a2=prox
+  prox=a1+a2
+
+#pm Aula 5
+
+#como usar um grafo
+
+grafo={}
+grafo['você']=['bob','Claire','Alice']
+grafo['bob']=['Anuj','Peggy']
+grafo['Alice']=['Peggy']
+grafo['Claire']=['Thomas','Jhonny']
+grafo['Anuj']=[]
+grafo['Peggy']=[]
+grafo['Thomas']=[]
+grafo['Jhonny']=[]
+print(grafo)
+
+#pesquisa no grafo para econtrar uma pessoa pre definida
+
+from collections import deque
+
+# print(fila_de_pesquisa) # Remove this line
+
+def pesquisa(nome):
+  fila_de_pesquisa=deque()
+  fila_de_pesquisa += grafo['você']
+  valid_pessoa__com_letra_a =[]
+  verificadas=[]
+  while fila_de_pesquisa:
+    pessoa = fila_de_pesquisa.popleft()
+    if pessoa not in verificadas:
+      if  valid_pessoa__com_letra_p(pessoa):
+          print(f'A {pessoa} foi encontrada')
+          valid_pessoa__com_letra_a.append(pessoa)
+          return True
+
+      else:
+        verificadas.append(pessoa)
+        fila_de_pesquisa += grafo[pessoa]
+        print(fila_de_pesquisa)
+  return False
+      #print(valid_pessoa__com_letra_a)
+
+
+def valid_pessoa__com_letra_p(nome):
+
+  return nome[0].lower() == 'a'
+
+pesquisa('voce')
+
