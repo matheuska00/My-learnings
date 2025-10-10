@@ -183,3 +183,78 @@ def valid_pessoa__com_letra_p(nome):
 
 pesquisa('voce')
 
+#pm Aula 6
+
+def ache_no_custo_mais_baixo(custos):
+  custo_mais_baixo = float('inf')
+  no_custos_mais_baixo = None
+  for no in custos:
+    if custos[no] < custo_mais_baixo and no not in processados:
+      custo_mais_baixo = custos[no]
+      no_custos_mais_baixo = no
+  return no_custos_mais_baixo
+
+grafo = {}
+grafo['inicio'] = {}
+grafo['inicio']['a'] = 6
+grafo['inicio']['b'] = 2
+#print(grafo['inicio'])
+#print(grafo['inicio'].values())
+
+grafo['a'] = {}
+grafo['a']['fim'] = 1
+grafo['b'] = {}
+grafo['b']['a'] = 3
+grafo['b']['fim'] = 5
+grafo['fim'] = {}
+#print(grafo)
+
+inifinito = float('inf')
+#print(inifinito)
+
+custos = {}
+custos['a'] = inifinito # Changed from {} to inifinito
+custos['b'] = 2
+custos['fim'] = inifinito
+#print(custos)
+
+pais = {}
+pais['a'] = 'inicio'
+pais['b'] = 'inicio'
+pais['fim'] = None
+#print(pais)
+
+processados = []
+
+no=ache_no_custo_mais_baixo(custos)
+while no != None:
+  custo = custos[no]
+  vizinhos = grafo[no]
+  for n in vizinhos.keys():
+    novo_custo = custo + vizinhos[n]
+    if custos[n] > novo_custo:
+      custos[n] = novo_custo
+      pais[n] = no
+  processados.append(no)
+  no = ache_no_custo_mais_baixo(custos)
+  print(custos)
+
+#K-means
+
+import math
+def distancia_filmes(a,b):
+  return math.sqrt((a[0]-b[0])**2+(a[1]-b[1])**2)
+
+f1=[2,8]
+f2=[3,3]
+f3=[7,5]
+f4=[5,7]
+
+menor=distancia_filmes(f1,f4)
+distancia_p_f4=[]
+distancia_p_f4.append(menor)
+distancia_p_f4.append(distancia_filmes(f2,f1))
+distancia_p_f4.append(distancia_filmes(f3,f1))
+print(distancia_p_f4)
+
+
