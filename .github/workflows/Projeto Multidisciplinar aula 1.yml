@@ -26,3 +26,55 @@ for i in range(0,1001):
 #print(lista_numeros)
 soma+=i
 print(soma)
+
+# pm Aula 2
+
+#criando um Array
+
+#passo 1 criar um array
+narr=[]
+for i in range(1,101):
+  narr.append(i)
+#passo 2 Quatro variaveis menor, maoir, meio e escolha.
+
+#passo3 pedir para Esolher um valor
+
+#passo4 Programa fala se encountrou o valor
+
+menor=0
+maior=99
+escolha=int(input("escolha um valor:"))
+
+while menor <= maior:
+
+  meio=(menor+maior)//2
+  chute=narr[meio]
+
+  if chute==escolha:
+     print(f"achei teu numero: {chute}")
+     break
+
+  elif chute < escolha:
+        menor=meio
+        chute=(menor+maior)/2
+        print("aqui")
+  else:
+        maior=meio
+        chute=(menor+maior)/2
+        print("la")
+
+#pesquisando dentro de um Array
+
+#pesquisa simples
+
+menor=0 #posição
+
+novoarr=[]
+for i in range(1,101):
+    novoarr.append(i)
+escolha=int(input("escolha um numero:"))
+
+while novoarr[menor]==escolha:
+  menor+=1
+print(f"achei {escolha}")
+
